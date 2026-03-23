@@ -1,0 +1,8 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2024 AnmiTaliDev <anmitalidev@nuros.org>
+#ifndef VERSION_H
+#define VERSION_H
+
+#define ASM_TXA_VERSION @ASM_TXA_VERSION@
+
+#endif

@@ -1,0 +1,37 @@
+# Build directories
+build/
+builddir/
+
+# Meson / Ninja internals
+.cache/
+.ninja_deps
+.ninja_log
+meson-info/
+meson-logs/
+meson-private/
+
+# Compiled objects and libraries
+*.o
+*.a
+*.so
+*.so.*
+*.dylib
+*.d
+
+# Assembled output (generated files, not source)
+*.bin
+*.hex
+*.srec
+
+# Editor and IDE metadata
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Tags
+tags
+TAGS
+.tags

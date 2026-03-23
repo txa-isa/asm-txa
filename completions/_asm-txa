@@ -1,0 +1,39 @@
+#compdef asm-txa
+# zsh completion for asm-txa
+# Install: copy to a directory listed in $fpath, e.g.:
+#   cp _asm-txa ~/.zsh/completions/
+#   fpath=(~/.zsh/completions $fpath)  # in ~/.zshrc, before compinit
+
+_asm-txa() {
+    local state
+
+    _arguments -s -C \
+        '(- *)'{-h,--help}'[show help and exit]' \
+        '(- *)--version[show version and exit]' \
+        '(- *)--about[show author and license information and exit]' \
+        '-o[output file]:output file:_files' \
+        '-f[output format]:format:->format' \
+        '--isa[target ISA]:ISA:->isa' \
+        ':source file:_files -g "*.asm"'
+
+    case $state in
+        format)
+            local -a formats
+            formats=(
+                'bin:raw binary output'
+                'hex:Intel HEX records'
+                'srec:Motorola S-record'
+            )
+            _describe 'format' formats
+            ;;
+        isa)
+            local -a isas
+            isas=(
+                'txa16-1:16-bit TXA architecture, revision 1'
+            )
+            _describe 'ISA' isas
+            ;;
+    esac
+}
+
+_asm-txa "$@"
